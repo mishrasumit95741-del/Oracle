@@ -1,0 +1,21 @@
+{
+  "worktrees": {},
+  "sessions": {
+    "ses_ddd92da10ffeqrXAZi71e27iYt": {
+      "worktreeId": null,
+      "createdAt": "2026-11-28T13:51:48.307Z"
+    }
+  },
+  "tabOrder": {
+    "local": [
+      "pending:c8edb630-3c4b-486d-877b-1ee6934bcc60",
+      "ses_ddd92da10ffeqrXAZi71e27iYt"
+    ]
+  },
+  "sessionsCollapsed": true,
+  "activeTarget": {
+    "projectId": "prj-f36f0a785652",
+    "kind": "session",
+    "sessionId": "ses_ddd92da10ffeqrXAZi71e27iYt"
+  }
+}
