@@ -1,0 +1,10 @@
+@import "./reset.css";
+@import "./variables.css";
+@import "./typography.css";
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

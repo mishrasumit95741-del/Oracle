@@ -1,0 +1,16 @@
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--color-text-muted);
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #cbd5e1;
+  borderTopColor: var(--color-primary);
+  border-radius: 50%;
+  display: inline-block;
+}
