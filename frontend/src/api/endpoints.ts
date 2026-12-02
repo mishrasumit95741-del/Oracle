@@ -1,0 +1,37 @@
+export const API_BASE_URL: string =
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ??
+  "http://127.0.0.1:8010/api";
+
+export const endpoints = {
+  register: "/auth/register",
+  login: "/auth/login",
+  logout: "/auth/logout",
+  authMe: "/auth/me",
+  passwordResetRequest: "/auth/password-reset/request",
+  passwordResetConfirm: "/auth/password-reset/confirm",
+  usersMe: "/users/me",
+  datasets: "/datasets",
+  datasetUpload: "/datasets/upload",
+  datasetById: (id: string) => `/datasets/${id}`,
+  datasetVersions: (id: string) => `/datasets/${id}/versions`,
+  datasetColumns: (id: string) => `/datasets/${id}/columns`,
+  datasetMapping: (id: string) => `/datasets/${id}/mapping`,
+  datasetPreview: (id: string) => `/datasets/${id}/preview`,
+  datasetQuality: (id: string) => `/datasets/${id}/quality`,
+  models: "/models",
+  forecasts: "/forecasts",
+  forecastById: (id: string) => `/forecasts/${id}`,
+  scenarios: "/scenarios",
+  scenarioById: (id: string) => `/scenarios/${id}`,
+  scenarioComparison: (id: string) => `/scenarios/${id}/comparison`,
+  reports: "/reports",
+  reportByRun: (runId: string) => `/reports/${runId}`,
+  reportExport: (runId: string) => `/reports/${runId}/export`,
+  domains: "/domains",
+  domainByKey: (key: string) => `/domains/${key}`,
+  adminOverview: "/admin/overview",
+  adminUsers: "/admin/users",
+  adminJobs: "/admin/jobs",
+  adminAuditLogs: "/admin/audit-logs",
+  adminAuditLogById: (id: string) => `/admin/audit-logs/${id}`,
+} as const;

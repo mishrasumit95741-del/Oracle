@@ -1,0 +1,50 @@
+.stepper {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+.todo,
+.active,
+.done {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.index {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.active .index {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.done .index {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-color: var(--color-primary);
+}
+
+.label {
+  white-space: nowrap;
+}
