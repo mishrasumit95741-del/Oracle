@@ -1,0 +1,38 @@
+{
+  "dataset_name": "electricity_demand_processed",
+  "description": "Processed hourly electricity demand time series derived from the raw PJM dataset. Values are real measured demand, not synthetic.",
+  "data_source": "https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption",
+  "dataset_type": "real",
+  "license": "CC0 1.0 (Public Domain)",
+  "frequency": "H",
+  "timezone": "none (naive local clock as provided by source; DST alignment unverified)",
+  "geography": "PJM Interconnection, United States (not India)",
+  "target_column": "demand",
+  "feature_columns": [],
+  "units": {
+    "demand": "MW"
+  },
+  "date_range": {
+    "start": "2002-01-01 01:00:00",
+    "end": "2018-08-03 00:00:00"
+  },
+  "missing_values": {
+    "timestamp": 0,
+    "demand": 0
+  },
+  "processing": {
+    "raw_file": "PJME_hourly.csv",
+    "raw_sha256": "4eb2b16d42bf07ec41ab55cb842191594cb69452725a6d3c0991658a628fde84",
+    "raw_rows": 145366,
+    "bad_timestamps_dropped": 0,
+    "duplicates_dropped": 4,
+    "missing_demand_dropped": 0,
+    "bad_demand_dropped": 0,
+    "output_rows": 145362
+  },
+  "creation": {
+    "created_by": "ORACLE data module (scripts/prepare_data.py)",
+    "created_at": "2026-12-02T10:39:24Z",
+    "version": "1.0"
+  }
+}

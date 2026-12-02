@@ -1,0 +1,33 @@
+{
+  "dataset_name": "PJME_hourly",
+  "description": "Original, unmodified raw hourly electricity demand for the PJM East (PJME) region. This is US electricity demand from PJM Interconnection; it is NOT Indian electricity demand.",
+  "data_source": "https://www.kaggle.com/datasets/robikscube/hourly-energy-consumption",
+  "dataset_type": "real",
+  "license": "CC0 1.0 (Public Domain)",
+  "frequency": "H",
+  "timezone": "none (naive local clock as provided by source; DST alignment unverified)",
+  "geography": "PJM East (PJME), United States (not India)",
+  "target_column": "PJME_MW",
+  "feature_columns": [],
+  "units": {"PJME_MW": "MW"},
+  "date_range": {
+    "start": "2002-12-31 01:00:00",
+    "end": "2018-08-03 00:00:00"
+  },
+  "missing_values": {
+    "note": "Not modified. Any gaps/duplicates are handled in processed output, not in this raw file."
+  },
+  "file": {
+    "name": "PJME_hourly.csv",
+    "size_bytes": 4070265,
+    "sha256": "4EB2B16D42BF07EC41AB55CB842191594CB69452725A6D3C0991658A628FDE84",
+    "rows": 145366,
+    "columns": ["Datetime", "PJME_MW"]
+  },
+  "creation": {
+    "created_by": "ORACLE data module",
+    "created_at": "2026-12-02T10:12:04Z",
+    "version": "1.0",
+    "note": "Raw file preserved unchanged; do not edit."
+  }
+}
