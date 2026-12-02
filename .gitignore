@@ -1,2 +1,26 @@
 .venv
 __pycache__
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/__pycache__/
+__pycache__/
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+frontend/dist/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

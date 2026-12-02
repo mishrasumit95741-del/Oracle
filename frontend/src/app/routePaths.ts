@@ -1,5 +1,7 @@
 export const routePaths = {
   landing: "/",
+  login: "/login",
+  register: "/register",
   dashboard: "/dashboard",
   account: "/account",
   datasets: "/datasets",

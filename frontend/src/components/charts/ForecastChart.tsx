@@ -1,86 +1,118 @@
 import type { ForecastPoint } from "../../types/forecast";
-import styles from "./ForecastChart.module.css";
+import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
+import { motion } from "framer-motion";
 
 interface ForecastChartProps {
   points: ForecastPoint[];
+  height?: number;
 }
 
-const WIDTH = 640;
-const HEIGHT = 240;
-const PADDING = 32;
-
-export function ForecastChart({ points }: ForecastChartProps) {
+export function ForecastChart({ points, height = 320 }: ForecastChartProps) {
   if (points.length === 0) {
-    return <p className={styles.empty}>No forecast points to chart.</p>;
+    return (
+      <div className="flex h-48 items-center justify-center rounded-xl border border-oracle-border bg-oracle-panel text-oracle-muted text-sm">
+        No forecast data to display.
+      </div>
+    );
   }
 
-  const values: number[] = [];
-  points.forEach((point) => {
-    if (point.actual !== null) {
-      values.push(point.actual);
-    }
-    values.push(point.predicted);
-  });
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const span = max - min || 1;
-
-  const x = (index: number) =>
-    PADDING +
-    (index / Math.max(points.length - 1, 1)) * (WIDTH - PADDING * 2);
-  const y = (value: number) =>
-    HEIGHT - PADDING - ((value - min) / span) * (HEIGHT - PADDING * 2);
-
-  const actualPath = points
-    .map((point, index) =>
-      point.actual === null ? null : `${x(index)},${y(point.actual)}`
-    )
-    .filter((value): value is string => value !== null)
-    .join(" ");
-  const predictedPath = points
-    .map((point, index) => `${x(index)},${y(point.predicted)}`)
-    .join(" ");
+  const hasActuals = points.some((p) => p.actual !== null);
 
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.legend}>
-        <span className={styles.actual}>Actual</span>
-        <span className={styles.predicted}>Predicted</span>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="rounded-xl border border-oracle-border bg-oracle-card shadow-sm"
+    >
+      <div className="p-4">
+        <ResponsiveContainer width="100%" height={height}>
+          <LineChart
+            data={points}
+            margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+          >
+            <defs>
+              <linearGradient id="colorActual" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#3B82F6" stopOpacity="0.8" />
+                <stop offset="95%" stopColor="#3B82F6" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="colorPredicted" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="#22D3EE" stopOpacity="0.8" />
+                <stop offset="95%" stopColor="#22D3EE" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <CartesianGrid strokeDasharray="3 3" stroke="#1F2A44" vertical={false} />
+            <XAxis
+              dataKey="timestamp"
+              tick={{ fontSize: 11, fill: "#64748B" }}
+              axisLine={false}
+              tickMargin={8}
+              tickFormatter={(value: string) => value.slice(0, 16)}
+            />
+            <YAxis
+              tick={{ fontSize: 11, fill: "#64748B" }}
+              axisLine={false}
+              tickMargin={8}
+              width={50}
+            />
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "#17243A",
+                border: "1px solid #1F2A44",
+                color: "#F8FAFC",
+                fontSize: 12,
+                borderRadius: 8,
+                boxShadow: "0 10px 30px -10px rgb(0 0 0 / 0.6)",
+              }}
+              itemStyle={{ color: "#F8FAFC", fontSize: 12, marginBottom: 4 }}
+              labelStyle={{ color: "#94A3B8", fontSize: 11, fontWeight: 600 }}
+              separator={": "}
+            />
+            <Legend
+              verticalAlign="top"
+              align="right"
+              height={36}
+              formatter={(value: string) => {
+                const map: Record<string, string> = {
+                  actual: "Actual",
+                  predicted: "Predicted",
+                };
+                return map[value] ?? value;
+              }}
+              wrapperStyle={{ outline: "none" }}
+            />
+            {hasActuals ? (
+              <Line
+                type="monotone"
+                dataKey="actual"
+                stroke="#3B82F6"
+                strokeWidth={2}
+                dot={false}
+                activeDot={{ r: 4, fill: "#3B82F6" }}
+                name="actual"
+              />
+            ) : null}
+            <Line
+              type="monotone"
+              dataKey="predicted"
+              stroke="#22D3EE"
+              strokeWidth={2}
+              strokeDasharray="6 4"
+              dot={false}
+              activeDot={{ r: 4, fill: "#22D3EE" }}
+              name="predicted"
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
-      <svg
-        className={styles.chart}
-        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        role="img"
-        aria-label="Actual versus predicted forecast"
-      >
-        <line
-          x1={PADDING}
-          y1={HEIGHT - PADDING}
-          x2={WIDTH - PADDING}
-          y2={HEIGHT - PADDING}
-          stroke="#e5e7eb"
-        />
-        <line
-          x1={PADDING}
-          y1={PADDING}
-          x2={PADDING}
-          y2={HEIGHT - PADDING}
-          stroke="#e5e7eb"
-        />
-        {actualPath ? (
-          <polyline points={actualPath} fill="none" stroke="#2563eb" strokeWidth={2} />
-        ) : null}
-        <polyline
-          points={predictedPath}
-          fill="none"
-          stroke="#f59e0b"
-          strokeWidth={2}
-          strokeDasharray="6 4"
-        />
-      </svg>
-      <p className={styles.axis}>
-        y-axis: {min.toFixed(1)} – {max.toFixed(1)} · x-axis: {points.length} test points
-      </p>
-    </div>
+    </motion.div>
   );
 }

@@ -1,39 +1,61 @@
 import type { ReactNode } from "react";
-import styles from "./ui.module.css";
+import { cn } from "./cn";
 
-export interface TabItem {
-  key: string;
-  label: string;
-  content: ReactNode;
+interface TabsListProps {
+  children: ReactNode;
+  className?: string;
 }
 
-interface TabsProps {
-  tabs: TabItem[];
-  activeKey: string;
-  onChange: (key: string) => void;
-}
-
-export function Tabs({ tabs, activeKey, onChange }: TabsProps) {
-  const active = tabs.find((tab) => tab.key === activeKey) ?? tabs[0];
+export function TabsList({ children, className }: TabsListProps) {
   return (
-    <div>
-      <div className={styles.tabs} role="tablist">
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            role="tab"
-            aria-selected={tab.key === active?.key}
-            className={`${styles.tab} ${tab.key === active?.key ? styles.tabActive : ""}`}
-            onClick={() => onChange(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      <div style={{ paddingTop: 12 }} role="tabpanel">
-        {active?.content}
-      </div>
+    <div
+      className={cn(
+        "inline-flex items-center justify-center gap-1 rounded-md border border-oracle-border bg-oracle-panel p-1",
+        className
+      )}
+    >
+      {children}
     </div>
+  );
+}
+
+interface TabsTriggerProps {
+  active?: boolean;
+  children: ReactNode;
+  onClick?: () => void;
+  className?: string;
+}
+
+export function TabsTrigger({
+  active,
+  children,
+  onClick,
+  className,
+}: TabsTriggerProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+        active
+          ? "bg-oracle-card border-oracle-border text-oracle-primary shadow-sm"
+          : "text-oracle-muted hover:text-oracle-text hover:bg-oracle-elevated",
+        className
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+interface TabsContentProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function TabsContent({ children, className }: TabsContentProps) {
+  return (
+    <div className={cn("mt-3", className)}>{children}</div>
   );
 }

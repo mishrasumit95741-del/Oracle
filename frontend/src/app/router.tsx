@@ -1,5 +1,8 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import { routePaths } from "./routePaths";
+import { LandingPage } from "../pages/LandingPage";
+import { LoginPage } from "../pages/LoginPage";
+import { RegisterPage } from "../pages/RegisterPage";
 import { OverviewDashboardPage } from "../pages/OverviewDashboardPage";
 import { AccountSettingsPage } from "../pages/AccountSettingsPage";
 import { DatasetWorkspacePage } from "../pages/DatasetWorkspacePage";
@@ -17,11 +20,27 @@ import { ForgotPasswordPage } from "../pages/ForgotPasswordPage";
 import { ResetPasswordPage } from "../pages/ResetPasswordPage";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { ProtectedRoute } from "../routes/ProtectedRoute";
+import { useAuth } from "../hooks/useAuth";
+
+function GuestRoute() {
+  const { token, loading } = useAuth();
+  if (loading) {
+    return <div className="flex h-screen items-center justify-center text-oracle-muted">Loading session…</div>;
+  }
+  if (token) {
+    return <Navigate to={routePaths.dashboard} replace />;
+  }
+  return null;
+}
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to={routePaths.dashboard} replace />} />
+      <Route path="/" element={<GuestRoute />}>
+        <Route index element={<LandingPage />} />
+        <Route path={routePaths.login} element={<LoginPage />} />
+        <Route path={routePaths.register} element={<RegisterPage />} />
+      </Route>
       <Route path={routePaths.forgotPassword} element={<ForgotPasswordPage />} />
       <Route path={routePaths.resetPassword} element={<ResetPasswordPage />} />
       <Route element={<ProtectedRoute />}>
