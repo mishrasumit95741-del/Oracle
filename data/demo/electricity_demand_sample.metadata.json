@@ -1,0 +1,29 @@
+{
+  "dataset_name": "electricity_demand_sample",
+  "description": "Small demo subset of processed PJM electricity demand. Values are real measured demand (a subset), not synthetic or fabricated.",
+  "data_source": "subset of data/processed/electricity_demand_processed.csv",
+  "dataset_type": "real",
+  "license": "CC0 1.0 (Public Domain)",
+  "frequency": "H",
+  "timezone": "none (naive local clock as provided by source; DST alignment unverified)",
+  "geography": "PJM Interconnection, United States (not India)",
+  "target_column": "demand",
+  "feature_columns": [],
+  "units": {
+    "demand": "MW"
+  },
+  "date_range": {
+    "start": "2002-01-01 01:00:00",
+    "end": "2002-01-21 20:00:00"
+  },
+  "missing_values": {
+    "timestamp": 0,
+    "demand": 0
+  },
+  "creation": {
+    "created_by": "ORACLE data module (scripts/make_demo.py)",
+    "created_at": "2026-12-02T10:40:17Z",
+    "version": "1.0",
+    "row_count": 500
+  }
+}
